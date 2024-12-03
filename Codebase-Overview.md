@@ -8,7 +8,7 @@ In this page, you will find detailed description about all the core python modul
 
 <br/>
 
-- ingest.py
+- [ingest.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Ingest.py)
 
 <br/>
 
