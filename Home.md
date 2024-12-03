@@ -10,6 +10,7 @@ Sindabad chatbot leverages OpenAI's LLMs 🧠 and specializes on question answer
 </div>
 
 
-### 📖 Technical Description
+### 📖 [Technical Description](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Technical-Description)
+### 🗂️ [Codebase Overview](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Codebase-Overview)
 
 
