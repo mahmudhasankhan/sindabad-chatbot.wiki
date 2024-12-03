@@ -247,6 +247,7 @@ Run the script from the command line:
 
 ```bash
 python ingest.py --file path_to_file.csv
+```
 
 Where:
 - `--file` is the path to a CSV file containing data.
@@ -271,7 +272,3 @@ Log messages are saved in the `ingest.log` file.
 
 - If a file is not provided, the script raises an `Exception`.
 - If the file path is incorrect or the PDF cannot be processed, the script logs the error and raises a `FileNotFoundError`.
-
-## Conclusion
-
-This script is a robust tool for extracting, cleaning, and storing text from PDF files or CSV data into a Pinecone vector store. It facilitates easy indexing and retrieval of document data, making it suitable for large-scale document processing and retrieval tasks in AI-driven applications.
