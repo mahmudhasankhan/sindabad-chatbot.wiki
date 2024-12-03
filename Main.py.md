@@ -1,4 +1,3 @@
-# Python Script Documentation
 
 This Python script defines a FastAPI application that implements a websocket-based chat service using Pinecone for vector search and language model-based response generation. The script utilizes various dependencies like FastAPI, Pinecone, langchain, and dotenv for the project setup.
 
