@@ -1,2 +1,29 @@
-In this page, you will find detailed d about description about all the core python modules, functions and associated libraries used in the project.
+In this page, you will find detailed description about all the core python modules, functions and associated libraries that has been used in the project.
+
+
+## Module list
+<br/>
+
+- scrape.py
+
+<br/>
+
+- ingest.py
+
+<br/>
+
+- schemas.py
+
+<br/>
+
+- query_data.py
+
+<br/>
+
+- callback.py
+
+<br/>
+
+- main.py
+
 
