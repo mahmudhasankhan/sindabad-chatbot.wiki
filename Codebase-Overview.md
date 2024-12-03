@@ -1,7 +1,7 @@
 In this page, you will find detailed description about all the core python modules, functions and associated libraries that has been used in the project.
 
 
-## Module list
+## Modules
 <br/>
 
 - [scrape.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Scrape.py)
