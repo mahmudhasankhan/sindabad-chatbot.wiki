@@ -125,58 +125,7 @@ def get_chain(
     stream_handler,
     tracing: bool = False
 ):
-    """Create a ChatVectorDBChain for question/answering."""
-    # Construct a ChatVectorDBChain with a streaming llm for combine docs
-    # and a separate, non-streaming llm for question generation
-    manager = AsyncCallbackManager([])
-    question_manager = AsyncCallbackManager([question_handler])
-    stream_manager = AsyncCallbackManager([stream_handler])
-    if tracing:
-        tracer = LangChainTracer()
-        tracer.load_default_session()
-        manager.add_handler(tracer)
-        question_manager.add_handler(tracer)
-        stream_manager.add_handler(tracer)
-
-    question_gen_llm = ChatGroq(
-        model_name="mixtral-8x7b-32768",
-        temperature=0,
-        verbose=True,
-        callback_manager=question_manager,
-    )
-    streaming_llm = ChatGroq(
-        model_name="mixtral-8x7b-32768",
-        streaming=True,
-        callback_manager=stream_manager,
-        verbose=True,
-        temperature=0,
-    )
-
-    question_generator = LLMChain(
-        llm=question_gen_llm,
-        prompt=CONDENSE_QUESTION_PROMPT,
-        callback_manager=manager
-    )
-    doc_chain = load_qa_chain(
-        streaming_llm,
-        chain_type="stuff",
-        prompt=prompt,
-        callback_manager=manager
-    )
-
-    # qa = ChatVectorDBChain(
-    #     vectorstore=vectorstore,
-    #     combine_docs_chain=doc_chain,
-    #     question_generator=question_generator,
-    #     callback_manager=manager,
-    # )
-    qa = ConversationalRetrievalChain(
-        retriever=vectorstore.as_retriever(),
-        combine_docs_chain=doc_chain,
-        question_generator=question_generator,
-        callback_manager=manager
-    )
-    return qa
+ 
 ```
 ### Parameters
 
@@ -205,6 +154,20 @@ Creates a conversational retrieval-based AI chain that:
 ### Workflow
 
 #### Callback Managers
+```python
+   """Create a ChatVectorDBChain for question/answering."""
+    # Construct a ChatVectorDBChain with a streaming llm for combine docs
+    # and a separate, non-streaming llm for question generation
+    manager = AsyncCallbackManager([])
+    question_manager = AsyncCallbackManager([question_handler])
+    stream_manager = AsyncCallbackManager([stream_handler])
+    if tracing:
+        tracer = LangChainTracer()
+        tracer.load_default_session()
+        manager.add_handler(tracer)
+        question_manager.add_handler(tracer)
+        stream_manager.add_handler(tracer)
+```
 - Initializes three callback managers for different components:
   - General manager
   - Question generation manager
@@ -212,6 +175,24 @@ Creates a conversational retrieval-based AI chain that:
 - Adds tracing capabilities if enabled.
 
 #### Language Models
+
+```python
+
+    question_gen_llm = ChatGroq(
+        model_name="mixtral-8x7b-32768",
+        temperature=0,
+        verbose=True,
+        callback_manager=question_manager,
+    )
+    streaming_llm = ChatGroq(
+        model_name="mixtral-8x7b-32768",
+        streaming=True,
+        callback_manager=stream_manager,
+        verbose=True,
+        temperature=0,
+    )
+
+```
 - **`question_gen_llm`**  
   - A `ChatGroq` model optimized for question generation.  
   - Configured for zero temperature (deterministic outputs) and verbose logging.  
@@ -220,6 +201,22 @@ Creates a conversational retrieval-based AI chain that:
   - A `ChatGroq` model for generating streaming responses during context retrieval.
 
 #### Chains
+
+```python
+
+    question_generator = LLMChain(
+        llm=question_gen_llm,
+        prompt=CONDENSE_QUESTION_PROMPT,
+        callback_manager=manager
+    )
+    doc_chain = load_qa_chain(
+        streaming_llm,
+        chain_type="stuff",
+        prompt=prompt,
+        callback_manager=manager
+    )
+
+```
 - **Question Generator (`LLMChain`)**  
   - Uses `question_gen_llm` with the `CONDENSE_QUESTION_PROMPT` to refine user input.  
 
@@ -228,6 +225,16 @@ Creates a conversational retrieval-based AI chain that:
   - Uses a custom chat prompt for Sindabad.com.
 
 #### Retrieval Chain
+
+```python
+    qa = ConversationalRetrievalChain(
+        retriever=vectorstore.as_retriever(),
+        combine_docs_chain=doc_chain,
+        question_generator=question_generator,
+        callback_manager=manager
+    )
+    return qa
+```
 - **`ConversationalRetrievalChain`** is created to:
   - Retrieve context via the vector store retriever.
   - Use the document chain to combine and respond to queries.
