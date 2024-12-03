@@ -1,5 +1,3 @@
-# Welcome to the sindabad-chatbot wiki!
-
 
 <div align="center">
 
