@@ -1,0 +1,1 @@
+Go back to [wiki home](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki)
