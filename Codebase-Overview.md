@@ -12,18 +12,18 @@ In this page, you will find detailed description about all the core python modul
 
 <br/>
 
-- schemas.py
+- [schemas.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Schemas.py)
 
 <br/>
 
-- query_data.py
+- [query_data.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Query-Data.py)
 
 <br/>
 
-- callback.py
+- [callback.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Callback.py)
 
 <br/>
 
-- main.py
+- [main.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Main.py)
 
 
