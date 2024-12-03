@@ -4,7 +4,7 @@ In this page, you will find detailed description about all the core python modul
 ## Module list
 <br/>
 
-- scrape.py
+- [scrape.py](https://github.com/mahmudhasankhan/sindabad-chatbot/wiki/Scrape.py)
 
 <br/>
 
