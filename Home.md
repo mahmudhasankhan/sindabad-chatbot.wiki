@@ -10,6 +10,6 @@ Sindabad chatbot leverages OpenAI's LLMs 🧠 and specializes on question answer
 </div>
 
 
-## 📖 Technical Description
+### 📖 Technical Description
 
 
